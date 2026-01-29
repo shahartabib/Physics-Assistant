@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>איריס דיגיטלית - One Pager</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
-    
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -24,9 +24,9 @@
                         bg: '#F8FAFC',
                         text: '#0F172A',
                         neon: '#00E5FF',
-                        waBg: '#E5DDD5', // WhatsApp Background
-                        waBubble: '#dcf8c6', // WhatsApp Green Bubble
-                        waName: '#128C7E', // WhatsApp Teal name color
+                        waBg: '#E5DDD5',
+                        waBubble: '#dcf8c6',
+                        waName: '#128C7E',
                     },
                     fontFamily: {
                         sans: ['Heebo', 'sans-serif'],
@@ -49,22 +49,19 @@
             from { opacity: 0; }
             to { opacity: 1; }
         }
-        /* Hide scrollbar for clean look */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f1f1; 
+            background: #f1f1f1;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1; 
+            background: #cbd5e1;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8; 
+            background: #94a3b8;
         }
-        
-        /* Chat Bubble Tail */
         .chat-tail::before {
             content: "";
             position: absolute;
@@ -72,9 +69,15 @@
             right: -10px;
             width: 0;
             height: 0;
-            border-top: 10px solid #dcf8c6; /* Matches bubble color */
+            border-top: 10px solid #dcf8c6;
             border-right: 10px solid transparent;
             filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.05));
+        }
+        [dir="ltr"] .chat-tail::before {
+            right: auto;
+            left: -10px;
+            border-right: none;
+            border-left: 10px solid transparent;
         }
     </style>
 </head>
@@ -91,19 +94,23 @@
         <!-- Navbar -->
         <nav class="container mx-auto px-6 py-6 flex justify-between items-center relative z-10">
             <div class="flex items-center gap-3">
-                <!-- Iris Logo Placeholder -->
                 <div class="w-14 h-14 rounded-full border-2 border-purple p-0.5 bg-white shadow-lg overflow-hidden relative group cursor-pointer">
-                    <!-- Updated Image Source -->
                     <img src="איריס דיגיטלית .jpg" onerror="this.src='https://via.placeholder.com/100?text=Iris'" alt="לוגו איריס דיגיטלית" class="w-full h-full object-cover rounded-full transition-transform group-hover:scale-110">
                 </div>
-                <div class="text-2xl font-black tracking-tight text-purple">
+                <div class="text-2xl font-black tracking-tight text-purple" data-i18n="brandName">
                     איריס דיגיטלית
                 </div>
             </div>
-            
-            <!-- Left Side: SliceKnowledge Branding -->
-            <div class="flex items-center gap-3 pl-2">
-                <span class="text-sm md:text-base font-medium text-slate-500">מוצר מבית</span>
+
+            <!-- Left Side: Language Toggle + SliceKnowledge Branding -->
+            <div class="flex items-center gap-4 pl-2">
+                <!-- Language Toggle -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors text-sm font-medium text-slate-700 border border-slate-200">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span id="langLabel">EN</span>
+                </button>
+
+                <span data-i18n="productBy" class="text-sm md:text-base font-medium text-slate-500">מוצר מבית</span>
                 <div class="h-8 flex items-center">
                     <img src="logo-dark.png" onerror="this.src='https://via.placeholder.com/140x50?text=SliceKnowledge'" alt="SliceKnowledge Logo" class="h-full object-contain opacity-90 hover:opacity-100 transition-opacity">
                 </div>
@@ -115,53 +122,28 @@
             <div class="space-y-6">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-purple/10 text-purple border border-purple/20">
                     <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    עוזרת למידה מבוססת AI
+                    <span data-i18n="heroBadge">עוזרת למידה מבוססת AI</span>
                 </div>
-                <h1 class="text-5xl md:text-6xl font-black leading-tight text-slate-900">
+                <h1 class="text-5xl md:text-6xl font-black leading-tight text-slate-900" data-i18n="heroTitle" data-i18n-html="true">
                     הפיזיקה מעולם לא הייתה <span class="text-purple">אישית יותר.</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-slate-600 leading-relaxed font-light">
+                <p class="text-xl md:text-2xl text-slate-600 leading-relaxed font-light" data-i18n="heroSubtitle">
                     עוזרת למידה מבוססת AI ששמה את התלמיד במרכז. יש כאן עוזרת אישית שזמינה 24/7 לכל שאלה וצורך.
                 </p>
             </div>
-            
-            <!-- Video Carousel Section -->
+
+            <!-- Video Section - Single Looping Video -->
             <div class="w-full">
                 <div class="relative w-full h-64 md:h-96 rounded-2xl overflow-hidden shadow-2xl group bg-slate-900">
-                    <!-- Video Container -->
-                    <div class="w-full h-full relative group">
-                        <video id="heroVideo" class="w-full h-full object-cover opacity-90" autoplay muted loop playsinline poster="https://via.placeholder.com/800x400?text=Loading...">
-                            <source src="" type="video/mp4">
-                            הדפדפן שלך לא תומך בווידאו.
-                        </video>
-                        
-                        <!-- Fullscreen Button -->
-                        <button onclick="toggleFullScreen()" class="absolute top-4 left-4 bg-black/40 hover:bg-black/60 p-2 rounded-lg text-white backdrop-blur-sm transition-all z-30 opacity-0 group-hover:opacity-100" title="מסך מלא">
-                            <i data-lucide="maximize" class="w-5 h-5"></i>
-                        </button>
+                    <video id="heroVideo" class="w-full h-full object-cover opacity-90" autoplay muted loop playsinline>
+                        <source src="סרטון איריס דיגיטלית.mp4" type="video/mp4">
+                        <span data-i18n="videoNotSupported">הדפדפן שלך לא תומך בווידאו.</span>
+                    </video>
 
-                        <!-- Overlay Text -->
-                        <div class="absolute inset-0 flex flex-col items-center justify-center z-10 bg-gradient-to-t from-black/80 via-transparent to-transparent p-4 pointer-events-none">
-                            <div class="mt-auto mb-8 text-center fade-in" id="videoTitleContainer">
-                                <h3 id="videoTitle" class="text-2xl md:text-3xl font-bold text-white mb-2 shadow-sm">
-                                    <!-- Title inserted by JS -->
-                                </h3>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Controls -->
-                    <button onclick="prevVideo()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 p-2 rounded-full text-white backdrop-blur-sm transition-all z-20">
-                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    <!-- Fullscreen Button -->
+                    <button onclick="toggleFullScreen()" class="absolute top-4 left-4 bg-black/40 hover:bg-black/60 p-2 rounded-lg text-white backdrop-blur-sm transition-all z-30 opacity-0 group-hover:opacity-100" data-i18n-title="fullscreen">
+                        <i data-lucide="maximize" class="w-5 h-5"></i>
                     </button>
-                    <button onclick="nextVideo()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 p-2 rounded-full text-white backdrop-blur-sm transition-all z-20">
-                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
-                    </button>
-                    
-                    <!-- Indicators -->
-                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="videoIndicators">
-                        <!-- Indicators inserted by JS -->
-                    </div>
                 </div>
             </div>
         </div>
@@ -170,31 +152,31 @@
     <!-- Target Audience Bar -->
     <div class="bg-slate-900 text-white py-12">
         <div class="container mx-auto px-6">
-            <p class="text-center text-neon font-bold mb-6">פתרון מושלם עבור:</p>
+            <p class="text-center text-neon font-bold mb-6" data-i18n="audienceTitle">פתרון מושלם עבור:</p>
             <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-90">
                 <div class="flex flex-col items-center gap-3 group cursor-default">
                     <div class="p-3 rounded-full bg-slate-800 group-hover:bg-purple transition-colors">
                         <i data-lucide="school" class="w-6 h-6 text-white"></i>
                     </div>
-                    <span class="font-medium text-lg">ראשי ערים</span>
+                    <span class="font-medium text-lg" data-i18n="audienceMayors">ראשי ערים</span>
                 </div>
                 <div class="flex flex-col items-center gap-3 group cursor-default">
                     <div class="p-3 rounded-full bg-slate-800 group-hover:bg-purple transition-colors">
                         <i data-lucide="users" class="w-6 h-6 text-white"></i>
                     </div>
-                    <span class="font-medium text-lg">מנהלי חינוך</span>
+                    <span class="font-medium text-lg" data-i18n="audienceEducation">מנהלי חינוך</span>
                 </div>
                 <div class="flex flex-col items-center gap-3 group cursor-default">
                     <div class="p-3 rounded-full bg-slate-800 group-hover:bg-purple transition-colors">
                         <i data-lucide="brain" class="w-6 h-6 text-white"></i>
                     </div>
-                    <span class="font-medium text-lg">מנהלי בתי ספר</span>
+                    <span class="font-medium text-lg" data-i18n="audiencePrincipals">מנהלי בתי ספר</span>
                 </div>
                 <div class="flex flex-col items-center gap-3 group cursor-default">
                     <div class="p-3 rounded-full bg-slate-800 group-hover:bg-purple transition-colors">
                         <i data-lucide="atom" class="w-6 h-6 text-white"></i>
                     </div>
-                    <span class="font-medium text-lg">מורי פיזיקה</span>
+                    <span class="font-medium text-lg" data-i18n="audienceTeachers">מורי פיזיקה</span>
                 </div>
             </div>
         </div>
@@ -202,15 +184,15 @@
 
     <!-- Main Features Grid -->
     <section class="py-20 container mx-auto px-6">
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-8 text-center text-purple">למידה עוטפת 360 מעלות</h2>
-        <p class="text-center text-slate-600 max-w-2xl mx-auto mb-16 text-lg font-light">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-8 text-center text-purple" data-i18n="featuresTitle">למידה עוטפת 360 מעלות</h2>
+        <p class="text-center text-slate-600 max-w-2xl mx-auto mb-16 text-lg font-light" data-i18n="featuresSubtitle">
             איריס דיגיטלית היא לא רק בוט שפותר תרגילים. היא מערכת הוליסטית שרואה את התלמיד, מבינה את הקשיים שלו ומעצימה את החוזקות שלו.
         </p>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <!-- Features Left -->
             <div class="space-y-8">
-                <h3 class="text-2xl font-bold border-r-4 border-magenta pr-4">פדגוגיה חדשנית</h3>
+                <h3 class="text-2xl font-bold border-r-4 border-magenta pr-4 feature-border" data-i18n="featuresPedagogy">פדגוגיה חדשנית</h3>
                 <div class="grid gap-6">
                     <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 flex gap-4">
                         <div class="shrink-0">
@@ -219,8 +201,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold mb-2 text-slate-900">סימולציות ומעבדות</h4>
-                            <p class="text-slate-600 leading-relaxed">יצירת מעבדות חקר וירטואליות וסימולציות שמחיות את החומר.</p>
+                            <h4 class="text-lg font-bold mb-2 text-slate-900" data-i18n="featureSimTitle">סימולציות ומעבדות</h4>
+                            <p class="text-slate-600 leading-relaxed" data-i18n="featureSimDesc">יצירת מעבדות חקר וירטואליות וסימולציות שמחיות את החומר.</p>
                         </div>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 flex gap-4">
@@ -230,8 +212,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold mb-2 text-slate-900">ויזואליזציה</h4>
-                            <p class="text-slate-600 leading-relaxed">הצגת החומר באופן מובנה, ממוסמך, עם גרפים אינטראקטיביים וכרטיסיות למידה.</p>
+                            <h4 class="text-lg font-bold mb-2 text-slate-900" data-i18n="featureVisTitle">ויזואליזציה</h4>
+                            <p class="text-slate-600 leading-relaxed" data-i18n="featureVisDesc">הצגת החומר באופן מובנה, ממוסמך, עם גרפים אינטראקטיביים וכרטיסיות למידה.</p>
                         </div>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 flex gap-4">
@@ -241,8 +223,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold mb-2 text-slate-900">פרסונליזציה עמוקה</h4>
-                            <p class="text-slate-600 leading-relaxed">המערכת לומדת את תחומי העניין של התלמיד ומסבירה פיזיקה דרך עולמו האישי.</p>
+                            <h4 class="text-lg font-bold mb-2 text-slate-900" data-i18n="featurePersonTitle">פרסונליזציה עמוקה</h4>
+                            <p class="text-slate-600 leading-relaxed" data-i18n="featurePersonDesc">המערכת לומדת את תחומי העניין של התלמיד ומסבירה פיזיקה דרך עולמו האישי.</p>
                         </div>
                     </div>
                 </div>
@@ -250,7 +232,7 @@
 
             <!-- Features Right -->
             <div class="space-y-8">
-                <h3 class="text-2xl font-bold border-r-4 border-magenta pr-4">מעטפת רגשית וניהולית</h3>
+                <h3 class="text-2xl font-bold border-r-4 border-magenta pr-4 feature-border" data-i18n="featuresEmotional">מעטפת רגשית וניהולית</h3>
                 <div class="grid gap-6">
                     <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 flex gap-4">
                         <div class="shrink-0">
@@ -259,8 +241,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold mb-2 text-slate-900">הפחתת חרדה</h4>
-                            <p class="text-slate-600 leading-relaxed">זיהוי וטיפול בחרדות למידה, יצירת מרחב בטוח לטעויות והצלחות.</p>
+                            <h4 class="text-lg font-bold mb-2 text-slate-900" data-i18n="featureAnxietyTitle">הפחתת חרדה</h4>
+                            <p class="text-slate-600 leading-relaxed" data-i18n="featureAnxietyDesc">זיהוי וטיפול בחרדות למידה, יצירת מרחב בטוח לטעויות והצלחות.</p>
                         </div>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 flex gap-4">
@@ -270,8 +252,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold mb-2 text-slate-900">ניהול זמן</h4>
-                            <p class="text-slate-600 leading-relaxed">לימוד אסטרטגיות לניהול זמן וארגון הלמידה לקראת מבחנים.</p>
+                            <h4 class="text-lg font-bold mb-2 text-slate-900" data-i18n="featureTimeTitle">ניהול זמן</h4>
+                            <p class="text-slate-600 leading-relaxed" data-i18n="featureTimeDesc">לימוד אסטרטגיות לניהול זמן וארגון הלמידה לקראת מבחנים.</p>
                         </div>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 flex gap-4">
@@ -281,8 +263,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold mb-2 text-slate-900">חשיבה המצאתית</h4>
-                            <p class="text-slate-600 leading-relaxed">פיתוח חשיבה יצירתית ופתרון בעיות לפי שיטת TRIZ.</p>
+                            <h4 class="text-lg font-bold mb-2 text-slate-900" data-i18n="featureCreativeTitle">חשיבה המצאתית</h4>
+                            <p class="text-slate-600 leading-relaxed" data-i18n="featureCreativeDesc">פיתוח חשיבה יצירתית ופתרון בעיות לפי שיטת TRIZ.</p>
                         </div>
                     </div>
                 </div>
@@ -294,16 +276,16 @@
     <section class="py-20 bg-gradient-to-br from-slate-50 to-purple/5">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row items-center gap-12">
-                
+
                 <!-- Left Column -->
                 <div class="flex-1 space-y-8">
                     <div class="space-y-4">
                         <div class="flex items-center gap-3">
                             <i data-lucide="sparkles" class="text-magenta"></i>
-                            <span class="font-bold text-purple">הכוח למורה ולתלמיד</span>
+                            <span class="font-bold text-purple" data-i18n="powerBadge">הכוח למורה ולתלמיד</span>
                         </div>
-                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900">העוזרת האישית: מורה פרטית 24/7</h2>
-                        <p class="text-lg text-slate-600">
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900" data-i18n="powerTitle">העוזרת האישית: מורה פרטית 24/7</h2>
+                        <p class="text-lg text-slate-600" data-i18n="powerSubtitle">
                             המערכת משחררת את המורה לעסוק בהוראה נטו, ומעניקה לתלמידים מעטפת ביטחון מלאה.
                         </p>
                     </div>
@@ -311,19 +293,19 @@
                     <ul class="space-y-4">
                         <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
                             <div class="mt-2 w-2 h-2 rounded-full bg-neon"></div>
-                            <span class="text-slate-700 font-medium">סיכום שיעורים אוטומטי מהקלטות והנגשתם.</span>
+                            <span class="text-slate-700 font-medium" data-i18n="powerItem1">סיכום שיעורים אוטומטי מהקלטות והנגשתם.</span>
                         </li>
                         <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
                             <div class="mt-2 w-2 h-2 rounded-full bg-neon"></div>
-                            <span class="text-slate-700 font-medium">עוזרת אישית זמינה 24/7 לכל תלמיד.</span>
+                            <span class="text-slate-700 font-medium" data-i18n="powerItem2">עוזרת אישית זמינה 24/7 לכל תלמיד.</span>
                         </li>
                         <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
                             <i data-lucide="shield-check" class="text-green-500 w-5 h-5 mt-0.5"></i>
-                            <span class="text-slate-700 font-medium">מערכת סגורה המבוססת על מאגר ידע מאומת בלבד (No Hallucinations).</span>
+                            <span class="text-slate-700 font-medium" data-i18n="powerItem3">מערכת סגורה המבוססת על מאגר ידע מאומת בלבד (No Hallucinations).</span>
                         </li>
                         <li class="flex items-start gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
                             <div class="mt-2 w-2 h-2 rounded-full bg-neon"></div>
-                            <span class="text-slate-700 font-medium">למידה איכותית שמגיעה לכל תלמיד ותלמידה בקצב שלו.</span>
+                            <span class="text-slate-700 font-medium" data-i18n="powerItem4">למידה איכותית שמגיעה לכל תלמיד ותלמידה בקצב שלו.</span>
                         </li>
                     </ul>
                 </div>
@@ -337,10 +319,10 @@
                             <div class="text-6xl md:text-7xl font-black text-slate-900 mb-2">
                                 +10
                             </div>
-                            <div class="text-xl md:text-2xl font-bold text-purple">
+                            <div class="text-xl md:text-2xl font-bold text-purple" data-i18n="badgePoints">
                                 נקודות בממוצע
                             </div>
-                            <p class="text-slate-500 mt-2 font-medium">
+                            <p class="text-slate-500 mt-2 font-medium" data-i18n="badgeDesc">
                                 עלייה בציונים לעומת שנים קודמות
                             </p>
                         </div>
@@ -354,28 +336,16 @@
     <!-- Testimonials (WhatsApp Style) -->
     <section class="py-20 bg-white">
         <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-extrabold mb-8 text-center text-purple">מה כתבו התלמידים</h2>
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-8 text-center text-purple" data-i18n="testimonialsTitle">מה כתבו התלמידים</h2>
             <div class="mt-10">
-                <!-- Chat Container (Phone Screen Look) -->
-                <!-- Added px-12 md:px-16 to give padding for arrows -->
                 <div class="bg-waBg rounded-3xl px-12 md:px-16 py-8 shadow-xl border border-slate-200 relative overflow-hidden max-w-2xl mx-auto h-[350px] flex flex-col justify-center">
-                    
-                    <!-- Background Pattern Overlay (Optional for detail) -->
+
                     <div class="absolute inset-0 opacity-[0.05] pointer-events-none" style="background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); background-size: 400px;"></div>
 
-                    <!-- Changed justify-end to justify-center -->
                     <div id="testimonialContent" class="relative z-10 w-full fade-in flex justify-center">
-                        <!-- Message Bubble -->
                         <div class="bg-waBubble rounded-lg rounded-tr-none p-4 shadow-md max-w-full relative chat-tail text-right transform transition-all duration-300">
-                            <!-- Sender Name -->
-                            <p id="t-name" class="font-bold text-waName text-sm mb-1">
-                                <!-- Name inserted by JS -->
-                            </p>
-                            <!-- Message Text -->
-                            <p id="t-quote" class="text-slate-800 text-base leading-relaxed md:text-lg">
-                                <!-- Quote inserted by JS -->
-                            </p>
-                            <!-- Time -->
+                            <p id="t-name" class="font-bold text-waName text-sm mb-1"></p>
+                            <p id="t-quote" class="text-slate-800 text-base leading-relaxed md:text-lg"></p>
                             <div class="text-xs text-slate-400 text-left mt-1 flex justify-end items-center gap-1">
                                 <span id="t-time">14:30</span>
                                 <i data-lucide="check-check" class="w-3 h-3 text-blue-500"></i>
@@ -383,7 +353,6 @@
                         </div>
                     </div>
 
-                    <!-- Navigation Arrows -->
                     <button onclick="prevTestimonial()" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 bg-white/40 hover:bg-white/70 p-2 rounded-full text-slate-700 backdrop-blur-sm transition-all z-20 shadow-sm">
                         <i data-lucide="chevron-left" class="w-6 h-6"></i>
                     </button>
@@ -391,10 +360,7 @@
                         <i data-lucide="chevron-right" class="w-6 h-6"></i>
                     </button>
 
-                    <!-- Navigation Dots -->
-                    <div class="flex justify-center gap-2 mt-8 absolute bottom-6 left-0 right-0 z-20" id="t-indicators">
-                        <!-- Indicators inserted by JS -->
-                    </div>
+                    <div class="flex justify-center gap-2 mt-8 absolute bottom-6 left-0 right-0 z-20" id="t-indicators"></div>
                 </div>
             </div>
         </div>
@@ -403,34 +369,30 @@
     <!-- Students Simulations Showcase -->
     <section class="py-20 bg-slate-50">
         <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-extrabold mb-8 text-center text-purple">מה תלמידים כבר עשו בסימולציות</h2>
-            <p class="text-center text-slate-600 mb-12">תוצרים נבחרים מתוך מעבדות החקר הווירטואליות</p>
-            
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-8 text-center text-purple" data-i18n="simShowcaseTitle">מה תלמידים כבר עשו בסימולציות</h2>
+            <p class="text-center text-slate-600 mb-12" data-i18n="simShowcaseSubtitle">תוצרים נבחרים מתוך מעבדות החקר הווירטואליות</p>
+
             <div class="flex flex-col md:flex-row justify-center gap-8">
-                
-                <!-- 1. The Bunker Video -->
+
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group border border-slate-100 w-full md:w-1/3">
                     <div class="relative aspect-video bg-slate-800">
                         <video class="w-full h-full object-cover" controls playsinline>
                             <source src="הבונקר.mp4" type="video/mp4">
-                            הדפדפן שלך לא תומך בווידאו.
                         </video>
                     </div>
                     <div class="p-4 text-center">
-                        <h4 class="font-bold text-lg text-slate-900">הבונקר</h4>
+                        <h4 class="font-bold text-lg text-slate-900" data-i18n="simBunker">הבונקר</h4>
                     </div>
                 </div>
 
-                <!-- 2. Friction Video -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group border border-slate-100 w-full md:w-1/3">
                     <div class="relative aspect-video bg-slate-800">
                         <video class="w-full h-full object-cover" controls playsinline>
                             <source src="חיכוך.mp4" type="video/mp4">
-                            הדפדפן שלך לא תומך בווידאו.
                         </video>
                     </div>
                     <div class="p-4 text-center">
-                        <h4 class="font-bold text-lg text-slate-900">חיכוך</h4>
+                        <h4 class="font-bold text-lg text-slate-900" data-i18n="simFriction">חיכוך</h4>
                     </div>
                 </div>
 
@@ -440,16 +402,15 @@
 
     <!-- Footer -->
     <footer class="py-16 text-center text-white relative overflow-hidden bg-purple">
-        <!-- Background Shapes -->
         <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10">
             <div class="absolute top-10 left-10 w-64 h-64 rounded-full border-4 border-white"></div>
             <div class="absolute bottom-10 right-10 w-40 h-40 rounded-full border-4 border-neon"></div>
         </div>
 
         <div class="container mx-auto px-6 relative z-10">
-            <h2 class="text-4xl md:text-5xl font-bold mb-6">מוכנים להוביל את מהפכת הפיזיקה?</h2>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6" data-i18n="footerTitle">מוכנים להוביל את מהפכת הפיזיקה?</h2>
             <div class="flex flex-col sm:flex-row justify-center gap-6 mt-12">
-                <a href="https://outlook.office.com/bookwithme/user/00a04733c73e4852abf5feff7c3b1106%40sliceknowledge.com?anonymous&ismsaljsauthenabled=true" target="_blank" class="px-10 py-4 rounded-full font-bold text-lg bg-white text-purple hover:bg-slate-100 shadow-xl transition-transform transform hover:-translate-y-1 inline-block">
+                <a href="https://outlook.office.com/bookwithme/user/00a04733c73e4852abf5feff7c3b1106%40sliceknowledge.com?anonymous&ismsaljsauthenabled=true" target="_blank" class="px-10 py-4 rounded-full font-bold text-lg bg-white text-purple hover:bg-slate-100 shadow-xl transition-transform transform hover:-translate-y-1 inline-block" data-i18n="footerCTA">
                     תיאום פגישת הדגמה
                 </a>
             </div>
@@ -458,73 +419,180 @@
 
     <!-- JavaScript Logic -->
     <script>
-        // --- 1. Hero Video Carousel Logic ---
-        const heroVideos = [
-            { src: "הסבר זריקה אופקית.mp4", title: "הסבר זריקה אופקית" },
-            { src: "כרטיסיות למידה.mp4", title: "כרטיסיות למידה" },
-            { src: "סימולציה לחוק השני של ניוטון.mp4", title: "סימולציה לחוק השני של ניוטון" },
-            { src: "תפריט סימולציות.mp4", title: "תפריט סימולציות" }
-        ];
+        // --- 1. Translation System ---
+        let currentLang = 'he';
 
-        let currentHeroIndex = 0;
+        const translations = {
+            he: {
+                brandName: "איריס דיגיטלית",
+                productBy: "מוצר מבית",
+                heroBadge: "עוזרת למידה מבוססת AI",
+                heroTitle: 'הפיזיקה מעולם לא הייתה <span class="text-purple">אישית יותר.</span>',
+                heroSubtitle: "עוזרת למידה מבוססת AI ששמה את התלמיד במרכז. יש כאן עוזרת אישית שזמינה 24/7 לכל שאלה וצורך.",
+                fullscreen: "מסך מלא",
+                videoNotSupported: "הדפדפן שלך לא תומך בווידאו.",
+                audienceTitle: "פתרון מושלם עבור:",
+                audienceMayors: "ראשי ערים",
+                audienceEducation: "מנהלי חינוך",
+                audiencePrincipals: "מנהלי בתי ספר",
+                audienceTeachers: "מורי פיזיקה",
+                featuresTitle: "למידה עוטפת 360 מעלות",
+                featuresSubtitle: "איריס דיגיטלית היא לא רק בוט שפותר תרגילים. היא מערכת הוליסטית שרואה את התלמיד, מבינה את הקשיים שלו ומעצימה את החוזקות שלו.",
+                featuresPedagogy: "פדגוגיה חדשנית",
+                featuresEmotional: "מעטפת רגשית וניהולית",
+                featureSimTitle: "סימולציות ומעבדות",
+                featureSimDesc: "יצירת מעבדות חקר וירטואליות וסימולציות שמחיות את החומר.",
+                featureVisTitle: "ויזואליזציה",
+                featureVisDesc: "הצגת החומר באופן מובנה, ממוסמך, עם גרפים אינטראקטיביים וכרטיסיות למידה.",
+                featurePersonTitle: "פרסונליזציה עמוקה",
+                featurePersonDesc: "המערכת לומדת את תחומי העניין של התלמיד ומסבירה פיזיקה דרך עולמו האישי.",
+                featureAnxietyTitle: "הפחתת חרדה",
+                featureAnxietyDesc: "זיהוי וטיפול בחרדות למידה, יצירת מרחב בטוח לטעויות והצלחות.",
+                featureTimeTitle: "ניהול זמן",
+                featureTimeDesc: "לימוד אסטרטגיות לניהול זמן וארגון הלמידה לקראת מבחנים.",
+                featureCreativeTitle: "חשיבה המצאתית",
+                featureCreativeDesc: "פיתוח חשיבה יצירתית ופתרון בעיות לפי שיטת TRIZ.",
+                powerBadge: "הכוח למורה ולתלמיד",
+                powerTitle: "העוזרת האישית: מורה פרטית 24/7",
+                powerSubtitle: "המערכת משחררת את המורה לעסוק בהוראה נטו, ומעניקה לתלמידים מעטפת ביטחון מלאה.",
+                powerItem1: "סיכום שיעורים אוטומטי מהקלטות והנגשתם.",
+                powerItem2: "עוזרת אישית זמינה 24/7 לכל תלמיד.",
+                powerItem3: "מערכת סגורה המבוססת על מאגר ידע מאומת בלבד (No Hallucinations).",
+                powerItem4: "למידה איכותית שמגיעה לכל תלמיד ותלמידה בקצב שלו.",
+                badgePoints: "נקודות בממוצע",
+                badgeDesc: "עלייה בציונים לעומת שנים קודמות",
+                testimonialsTitle: "מה כתבו התלמידים",
+                simShowcaseTitle: "מה תלמידים כבר עשו בסימולציות",
+                simShowcaseSubtitle: "תוצרים נבחרים מתוך מעבדות החקר הווירטואליות",
+                simBunker: "הבונקר",
+                simFriction: "חיכוך",
+                footerTitle: "מוכנים להוביל את מהפכת הפיזיקה?",
+                footerCTA: "תיאום פגישת הדגמה"
+            },
+            en: {
+                brandName: "Digital Iris",
+                productBy: "A product by",
+                heroBadge: "AI-Powered Learning Assistant",
+                heroTitle: 'Physics has never been <span class="text-purple">more personal.</span>',
+                heroSubtitle: "An AI-powered learning assistant that puts the student at the center. A personal tutor available 24/7 for every question and need.",
+                fullscreen: "Full Screen",
+                videoNotSupported: "Your browser does not support video.",
+                audienceTitle: "Perfect solution for:",
+                audienceMayors: "City Mayors",
+                audienceEducation: "Education Directors",
+                audiencePrincipals: "School Principals",
+                audienceTeachers: "Physics Teachers",
+                featuresTitle: "360-Degree Comprehensive Learning",
+                featuresSubtitle: "Digital Iris is not just a bot that solves exercises. It's a holistic system that sees the student, understands their challenges, and empowers their strengths.",
+                featuresPedagogy: "Innovative Pedagogy",
+                featuresEmotional: "Emotional & Managerial Support",
+                featureSimTitle: "Simulations & Labs",
+                featureSimDesc: "Creating virtual research labs and simulations that bring the material to life.",
+                featureVisTitle: "Visualization",
+                featureVisDesc: "Presenting material in a structured, documented way, with interactive graphs and learning cards.",
+                featurePersonTitle: "Deep Personalization",
+                featurePersonDesc: "The system learns the student's interests and explains physics through their personal world.",
+                featureAnxietyTitle: "Anxiety Reduction",
+                featureAnxietyDesc: "Identifying and addressing learning anxieties, creating a safe space for mistakes and successes.",
+                featureTimeTitle: "Time Management",
+                featureTimeDesc: "Teaching strategies for time management and organizing learning for exams.",
+                featureCreativeTitle: "Inventive Thinking",
+                featureCreativeDesc: "Developing creative thinking and problem-solving using the TRIZ method.",
+                powerBadge: "Power to Teachers & Students",
+                powerTitle: "Personal Assistant: Private Tutor 24/7",
+                powerSubtitle: "The system frees the teacher to focus on pure teaching, while providing students with complete security.",
+                powerItem1: "Automatic lesson summaries from recordings and accessibility.",
+                powerItem2: "Personal assistant available 24/7 for every student.",
+                powerItem3: "Closed system based on verified knowledge base only (No Hallucinations).",
+                powerItem4: "Quality learning that reaches every student at their own pace.",
+                badgePoints: "Points on Average",
+                badgeDesc: "Grade improvement compared to previous years",
+                testimonialsTitle: "What Students Said",
+                simShowcaseTitle: "What Students Have Created in Simulations",
+                simShowcaseSubtitle: "Selected works from virtual research labs",
+                simBunker: "The Bunker",
+                simFriction: "Friction",
+                footerTitle: "Ready to Lead the Physics Revolution?",
+                footerCTA: "Schedule a Demo"
+            }
+        };
+
+        const testimonialsData = {
+            he: [
+                { name: "רועי", quote: "הי איריס, התחלתי לשוחח עם איריס דיגיטלית כחמישה ימים לפני הבחינה והיא ממש בנתה לי תוכנית לימוד, מה ללמוד כל יום, ממש מגניב", time: "14:30" },
+                { name: "תמר", quote: "הי איריס, אתמול השתמשתי באיריס דיגיטלית והיא עזרה לי, הסבירה לי בבירור את הנוסחאות ואיך כדאי לגשת לשאלה", time: "09:15" },
+                { name: "יובל", quote: "הי איריס, מה שהכי אהבתי באיריס דיגיטלית שגם אחרי שקיבלתי תשובה לבעיה שנתתי לה היא שאלה אם אני רוצה הסבר מפורט יותר", time: "16:45" },
+                { name: "נועה", quote: "הי איריס, נעזרתי באיריס דיגיטלית והיא הסבירה לי את החומר ממש טוב. ביקשתי ממנה שאלות נוספות לתרגול ברמות קושי שונות והיא נתנה לי. בזכות התרגול הרגשתי ממש בטוחה בחומר", time: "20:10" }
+            ],
+            en: [
+                { name: "Roy", quote: "Hey Iris, I started chatting with Digital Iris about five days before the exam and she really built me a study plan, what to study each day, really cool", time: "14:30" },
+                { name: "Tamar", quote: "Hey Iris, yesterday I used Digital Iris and she helped me, clearly explained the formulas and how to approach the question", time: "09:15" },
+                { name: "Yuval", quote: "Hey Iris, what I liked most about Digital Iris is that even after I got an answer to the problem I gave her, she asked if I wanted a more detailed explanation", time: "16:45" },
+                { name: "Noa", quote: "Hey Iris, I used Digital Iris and she explained the material really well. I asked her for additional practice questions at different difficulty levels and she gave them to me. Thanks to the practice I felt really confident in the material", time: "20:10" }
+            ]
+        };
+
+        function applyTranslations() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    if (el.hasAttribute('data-i18n-html')) {
+                        el.innerHTML = t[key];
+                    } else {
+                        el.textContent = t[key];
+                    }
+                }
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                if (t[key]) {
+                    el.title = t[key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'he' ? 'en' : 'he';
+            const html = document.documentElement;
+
+            if (currentLang === 'en') {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', 'en');
+                document.getElementById('langLabel').textContent = 'עב';
+                document.querySelectorAll('.feature-border').forEach(el => {
+                    el.classList.remove('border-r-4', 'pr-4');
+                    el.classList.add('border-l-4', 'pl-4');
+                });
+            } else {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'he');
+                document.getElementById('langLabel').textContent = 'EN';
+                document.querySelectorAll('.feature-border').forEach(el => {
+                    el.classList.remove('border-l-4', 'pl-4');
+                    el.classList.add('border-r-4', 'pr-4');
+                });
+            }
+
+            applyTranslations();
+            updateTestimonial();
+            lucide.createIcons();
+        }
+
+        // --- 2. Hero Video Fullscreen ---
         const heroVideoElement = document.getElementById('heroVideo');
-        const videoTitleElement = document.getElementById('videoTitle');
-        const videoTitleContainer = document.getElementById('videoTitleContainer');
-        const videoIndicatorsContainer = document.getElementById('videoIndicators');
 
-        function updateHeroVideo() {
-            // Update Source
-            heroVideoElement.src = heroVideos[currentHeroIndex].src;
-            // Play
-            heroVideoElement.play().catch(e => console.log("Auto-play prevented"));
-            
-            // Update Title with Animation
-            videoTitleContainer.classList.remove('fade-in');
-            void videoTitleContainer.offsetWidth; // trigger reflow
-            videoTitleContainer.classList.add('fade-in');
-            videoTitleElement.innerText = heroVideos[currentHeroIndex].title;
-
-            // Update Indicators
-            videoIndicatorsContainer.innerHTML = heroVideos.map((_, idx) => `
-                <div class="w-3 h-3 rounded-full transition-all ${idx === currentHeroIndex ? 'bg-magenta w-6' : 'bg-white/50'}"></div>
-            `).join('');
-        }
-
-        function nextVideo() {
-            currentHeroIndex = (currentHeroIndex + 1) % heroVideos.length;
-            updateHeroVideo();
-        }
-
-        function prevVideo() {
-            currentHeroIndex = (currentHeroIndex === 0 ? heroVideos.length - 1 : currentHeroIndex - 1);
-            updateHeroVideo();
-        }
-        
         function toggleFullScreen() {
             if (heroVideoElement.requestFullscreen) {
                 heroVideoElement.requestFullscreen();
-            } else if (heroVideoElement.webkitRequestFullscreen) { /* Safari */
+            } else if (heroVideoElement.webkitRequestFullscreen) {
                 heroVideoElement.webkitRequestFullscreen();
-            } else if (heroVideoElement.msRequestFullscreen) { /* IE11 */
+            } else if (heroVideoElement.msRequestFullscreen) {
                 heroVideoElement.msRequestFullscreen();
             }
         }
 
-        // Auto-advance video every 6 seconds
-        setInterval(nextVideo, 6000);
-        
-        // Initial Render
-        updateHeroVideo();
-
-
-        // --- 2. Testimonials (WhatsApp) Carousel Logic ---
-        const testimonials = [
-            { name: "רועי", quote: "הי איריס, התחלתי לשוחח עם איריס דיגיטלית כחמישה ימים לפני הבחינה והיא ממש בנתה לי תוכנית לימוד, מה ללמוד כל יום, ממש מגניב", time: "14:30" },
-            { name: "תמר", quote: "הי איריס, אתמול השתמשתי באיריס דיגיטלית והיא עזרה לי, הסבירה לי בבירור את הנוסחאות ואיך כדאי לגשת לשאלה", time: "09:15" },
-            { name: "יובל", quote: "הי איריס, מה שהכי אהבתי באיריס דיגיטלית שגם אחרי שקיבלתי תשובה לבעיה שנתתי לה היא שאלה אם אני רוצה הסבר מפורט יותר", time: "16:45" },
-            { name: "נועה", quote: "הי איריס, נעזרתי באיריס דיגיטלית והיא הסבירה לי את החומר ממש טוב. ביקשתי ממנה שאלות נוספות לתרגול ברמות קושי שונות והיא נתנה לי. בזכות התרגול הרגשתי ממש בטוחה בחומר", time: "20:10" }
-        ];
-
+        // --- 3. Testimonials Carousel Logic ---
         let testimonialIndex = 0;
         const tContent = document.getElementById('testimonialContent');
         const tQuote = document.getElementById('t-quote');
@@ -533,9 +601,10 @@
         const tIndicators = document.getElementById('t-indicators');
 
         function updateTestimonial() {
-            // Animation Reset
+            const testimonials = testimonialsData[currentLang];
+
             tContent.classList.remove('fade-in');
-            void tContent.offsetWidth; 
+            void tContent.offsetWidth;
             tContent.classList.add('fade-in');
 
             tQuote.innerText = testimonials[testimonialIndex].quote;
@@ -546,29 +615,30 @@
                 <div class="w-2 h-2 rounded-full transition-colors cursor-pointer ${idx === testimonialIndex ? 'bg-purple' : 'bg-slate-300'}" onclick="setTestimonial(${idx})"></div>
             `).join('');
         }
-        
+
         function setTestimonial(idx) {
             testimonialIndex = idx;
             updateTestimonial();
         }
 
         function nextTestimonial() {
+            const testimonials = testimonialsData[currentLang];
             testimonialIndex = (testimonialIndex + 1) % testimonials.length;
             updateTestimonial();
         }
 
         function prevTestimonial() {
+            const testimonials = testimonialsData[currentLang];
             testimonialIndex = (testimonialIndex === 0 ? testimonials.length - 1 : testimonialIndex - 1);
             updateTestimonial();
         }
 
         setInterval(() => {
-            nextTestimonial(); // Reuse function for auto-advance
+            nextTestimonial();
         }, 6000);
 
+        // --- 4. Initialize ---
         updateTestimonial();
-
-        // --- 3. Initialize Icons ---
         lucide.createIcons();
     </script>
 </body>
